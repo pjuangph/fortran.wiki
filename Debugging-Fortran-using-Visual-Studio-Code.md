@@ -193,3 +193,6 @@ $(PROG) : $(OBJECTS)
 	@echo "-----------------------------"
 	$(LINKER) $(PROG) $(OBJECTS) $(FCLINKS)
 ```
+
+# Compiling and Debugging openacc programs built using nvfortran
+Debugging is the same for these files. However since the compiler directive -acc is used, the variables cannot be inspected for their values. The benefit will be to use it to trace the call stack. 
