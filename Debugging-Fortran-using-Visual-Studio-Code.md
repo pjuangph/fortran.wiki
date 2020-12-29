@@ -1,4 +1,4 @@
-# Debugging files created using gfortran
+## Debugging files created using gfortran
 In visual studio code there is an option to compile, this is done by creating a task [_Terminal_-_Configure Tasks_] and there is an option to launch with debug. 
 
 Step 1. Create a makefile which is called by the task json
@@ -138,7 +138,7 @@ Biggest changes to the makefile is the path to the compiler (hpc_install_path) a
 # Note: Before running, you need to install fortdepend `pip install fortdepend` 
 # 		fortdepend path can vary so make sure you edit the MAKEDEPEND variable
 
-## Compiler Flags
+### Compiler Flags
 hpc_install_path=/opt/nvidia/hpc_sdk/Linux_x86_64/2020/compilers/bin
 FC=$(hpc_install_path)/nvfortran		#nvidia fortran compiler
 FFLAGS= -g  # Note: Compiler optimization flags like -O2 will interfere with debugging (-g)
@@ -194,5 +194,5 @@ $(PROG) : $(OBJECTS)
 	$(LINKER) $(PROG) $(OBJECTS) $(FCLINKS)
 ```
 
-# Compiling and Debugging openacc programs built using nvfortran
+### Compiling and Debugging openacc programs built using nvfortran
 Debugging is the same for these files. However since the compiler directive -acc is used, the variables cannot be inspected for their values. The benefit will be to use it to trace the call stack. 
